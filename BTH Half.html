@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boon Teik Hardware Profile (Condensed A5 V5 - Black Border)</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            text-transform: uppercase;
+        }
+
+        /* Font: Franklin Gothic ATF Black (Fallback to Arial Black) */
+        .company-header {
+            font-family: 'Franklin Gothic ATF Black', 'Franklin Gothic Heavy', 'Arial Black', sans-serif;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            white-space: nowrap; 
+        }
+
+        /* Signal Red Color */
+        .text-signal-red {
+            color: #EE1C25;
+        }
+
+        /* Table Styling */
+        .info-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background-color: white;
+            border-radius: 8px; 
+            overflow: hidden;
+            border: 1px solid #1f2937; /* OUTER BORDER: DARK GRAY/BLACK */
+            font-size: 0.75rem; 
+        }
+        
+        /* General Cell Styling */
+        .info-table td {
+            border-bottom: 1px solid #1f2937; /* INNER HORIZONTAL BORDER: DARK GRAY/BLACK */
+            border-right: 1px solid #1f2937; /* INNER VERTICAL BORDER: DARK GRAY/BLACK */
+            padding: 6px 10px; 
+            vertical-align: top;
+        }
+        
+        /* Rounded corner fixes */
+        .info-table tr:last-child td { border-bottom: none; }
+        .info-table tr td:last-child { border-right: none; }
+
+        /* Key/Value Styling - NARROWER LEFT COLUMN */
+        .label-cell {
+            background-color: #f8fafc;
+            width: 25%; 
+            font-weight: 800;
+            color: #475569;
+            font-size: 0.6rem; 
+            letter-spacing: 0.08em;
+            padding-top: 8px; 
+        }
+
+        [contenteditable="true"] {
+            outline: none;
+            border-bottom: 1px dashed transparent;
+            cursor: text;
+        }
+        [contenteditable="true"]:hover, [contenteditable="true"]:focus {
+            border-bottom: 1px dashed #cbd5e1;
+            background-color: #fffbeb;
+        }
+
+        .value-cell {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 0.8rem;
+        }
+        
+        /* HEADER ROW SPECIFIC STYLING */
+        .header-cell {
+            padding: 10px; 
+            border-bottom: 1px solid #1f2937 !important; /* HEADER SEPARATOR: DARK GRAY/BLACK */
+            border-right: none !important;
+        }
+        .header-image-cell {
+            width: 80px; 
+            border-right: 1px solid #1f2937 !important; /* VERTICAL BORDER NEXT TO IMAGE: DARK GRAY/BLACK */
+            padding: 8px 10px;
+            vertical-align: middle;
+        }
+        .header-data-cell {
+            border-right: none !important;
+            vertical-align: middle;
+        }
+
+        /* New Flex styling for alignment */
+        .header-data-content {
+            display: flex;
+            flex-direction: column;
+        }
+        .header-main-line {
+            display: flex;
+            align-items: flex-end; 
+            justify-content: space-between;
+            margin-bottom: 2px;
+        }
+        .established-box {
+            align-self: flex-end; 
+            margin-left: 10px;
+        }
+        .company-header {
+            font-size: 1.1rem; 
+            line-height: 1.1;
+            flex-shrink: 1;
+            min-width: 0;
+            margin-right: 10px;
+        }
+        .verified-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .established-aligned {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+        
+        /* Profile Image Size */
+        .header-image-cell img {
+            width: 60px; 
+            height: 60px;
+        }
+        
+
+        /* Print Optimization for A5 Portrait */
+        @media print {
+            @page { 
+                size: A4 portrait; 
+                margin: 0; 
+            }
+            
+            body { 
+                background-color: white; 
+                -webkit-print-color-adjust: exact;
+                margin: 0;
+                padding: 0;
+            }
+            
+            .no-print { display: none !important; }
+            
+            /* Print area is 155mm wide with 5mm margin on the A4 page */
+            .main-container { 
+                box-shadow: none; 
+                width: 155mm; 
+                min-height: 210mm; 
+                padding: 5mm; 
+                margin: 0 auto; 
+                border: none;
+            }
+
+            .info-table { 
+                border: 1px solid #1f2937; /* OUTER BORDER: DARK GRAY/BLACK */
+                margin-bottom: 10px; 
+                border-radius: 0; 
+            }
+            .info-table td {
+                border-bottom: 1px solid #1f2937; /* INNER HORIZONTAL BORDER: DARK GRAY/BLACK */
+                border-right: 1px solid #1f2937; /* INNER VERTICAL BORDER: DARK GRAY/BLACK */
+            }
+            .header-image-cell { 
+                border-right: 1px solid #1f2937 !important; 
+            }
+            .header-cell {
+                border-bottom: 1px solid #1f2937 !important;
+            }
+            .label-cell { 
+                background-color: #f1f5f9 !important;
+                width: 25% !important; 
+            }
+
+            /* Header adjustments for print */
+            .header-image-cell { width: 65px !important; } 
+            .header-image-cell img {
+                width: 50px !important;
+                height: 50px !important;
+                border-width: 2px !important;
+            }
+            .company-header { font-size: 1.05rem !important; margin-right: 5px !important; }
+            
+            /* Established box alignment for print */
+            .established-aligned {
+                margin-top: 5px; 
+            }
+            .established-box {
+                margin-left: 5px !important;
+            }
+            .verified-line span { font-size: 0.6rem !important; }
+            .established-box span:last-child { font-size: 0.75rem !important; }
+            
+            /* Email line check */
+            .value-cell { font-size: 0.7rem; }
+            .contact-info .font-bold { font-size: 0.75rem !important; }
+        }
+
+        /* Standard view container for visual representation (A5 portrait) */
+        .main-container {
+            width: 15.5cm;
+            height: auto; 
+            min-height: 21cm;
+            background-color: white; 
+            padding: 15px; 
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); 
+            border-radius: 16px;
+        }
+
+    </style>
+
+    <script>
+        function triggerImageUpload(imgElement) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = e => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = event => { imgElement.src = event.target.result; };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+    </script>
+</head>
+<body class="flex flex-col items-center justify-start min-h-screen py-8">
+
+    <div class="fixed bottom-8 right-8 z-50 no-print flex gap-2">
+        <button onclick="window.print()" class="bg-slate-800 hover:bg-black text-white font-bold py-3 px-6 rounded-full shadow-lg transition flex items-center gap-2">
+            <i class="fa-solid fa-print"></i> PRINT PAGE
+        </button>
+    </div>
+    
+    <div class="fixed top-4 bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full text-xs font-bold no-print shadow-md border border-yellow-200">
+        <i class="fa-solid fa-pen"></i> CLICK TEXT TO EDIT
+    </div>
+
+    <div class="main-container bg-white sm:rounded-2xl border border-slate-100">
+        
+        <table class="info-table shadow-sm">
+            <tbody>
+                <tr>
+                    <td class="header-image-cell">
+                        <div class="relative shrink-0 img-container">
+                            <img onclick="triggerImageUpload(this)" 
+                                 src="https://i.ibb.co/67VTDQXx/Store-Front.jpg" 
+                                 alt="Store Front" 
+                                 class="w-14 h-14 object-cover rounded-full border-[3px] border-slate-200 shadow-sm">
+                        </div>
+                    </td>
+                    
+                    <td class="header-data-cell" colspan="2">
+                        <div class="header-data-content">
+                            <div class="header-main-line">
+                                <h1 contenteditable="true" class="company-header text-signal-red">
+                                    BOON TEIK HARDWARE SDN. BHD.
+                                </h1>
+                            </div>
+                            
+                            <div class="established-aligned">
+                                <p class="text-slate-400 font-bold tracking-widest flex items-center gap-2 verified-line">
+                                    <i class="fa-solid fa-circle-check text-green-500"></i> <span contenteditable="true">VERIFIED SUPPLIER PROFILE</span>
+                                </p>
+                                <div class="shrink-0 established-box">
+                                    <div class="bg-red-50 text-red-600 px-2 py-0.5 rounded-lg border border-red-100 flex flex-col items-center justify-center shadow-sm">
+                                        <span class="text-[0.5rem] font-bold tracking-widest opacity-80 leading-tight mb-0.5" contenteditable="true">ESTABLISHED</span>
+                                        <span class="font-black leading-none" contenteditable="true">SINCE 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="label-cell" colspan="2"><i class="fa-solid fa-id-card mr-2 text-blue-400"></i> SSM REGISTRATION</td>
+                    <td class="value-cell">
+                        <span contenteditable="true">202501055579</span> <span class="text-slate-400 ml-2 text-xs" contenteditable="true">(1656985­H)</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-cell" colspan="2"><i class="fa-solid fa-file-invoice-dollar mr-2 text-green-500"></i> TIN NUMBER</td>
+                    <td class="value-cell" contenteditable="true">C 60483792050</td>
+                </tr>
+                <tr>
+                    <td class="label-cell" colspan="2"><i class="fa-solid fa-layer-group mr-2 text-purple-500"></i> MSIC CODE</td>
+                    <td class="value-cell">
+                        <span contenteditable="true" class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded font-bold text-xs border border-purple-200">47520</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-cell" colspan="2"><i class="fa-solid fa-circle-info mr-2 text-orange-400"></i> MSIC DESCRIPTION</td>
+                    <td class="value-cell text-sm leading-relaxed text-slate-600" contenteditable="true">
+                        RETAIL SALE OF CONSTRUCTION MATERIALS, HARDWARE, PAINTS AND GLASS.
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-cell" colspan="2"><i class="fa-solid fa-location-dot mr-2 text-red-400"></i> ADDRESS</td>
+                    <td class="value-cell" contenteditable="true">
+                        16 PEKAN SUNGAI YAN, 06900 YAN, KEDAH.
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-cell" colspan="2"><i class="fa-solid fa-address-book mr-2 text-indigo-400"></i> CONTACTS</td>
+                    <td class="value-cell contact-info">
+                        <div class="grid grid-cols-1 gap-y-1 text-sm">
+                            <div class="flex items-center gap-2">
+                                <span class="text-slate-400 text-[9px] w-12">PHONE:</span>
+                                <span class="font-bold" contenteditable="true">04-465 5198</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-slate-400 text-[9px] w-12">MOBILE:</span>
+                                <span class="font-bold" contenteditable="true">019-275 5198</span>
+                            </div>
+                            <div class="flex items-center gap-2 pt-1">
+                                <span class="text-slate-400 text-[9px] w-12">EMAIL:</span>
+                                <span class="text-blue-600 font-bold border-b border-blue-200 break-all" contenteditable="true">BOONTEIKHARDWARE@GMAIL.COM</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="text-[8px] text-gray-300 tracking-widest text-center py-2" colspan="3" style="border-bottom:none; border-right:none;" contenteditable="true">
+                        BOON TEIK HARDWARE SDN. BHD. • GENERATED 2026
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+</html>
